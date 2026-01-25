@@ -1,10 +1,10 @@
 package com.project.moneyTracker.modules.auth.application.service;
 
-import com.project.moneyTracker.modules.auth.application.port.in.RegisterUserDTO;
+import com.project.moneyTracker.modules.auth.application.port.in.dto.RegisterUserDTO;
 import com.project.moneyTracker.modules.auth.application.port.in.RegisterUserPort;
 import com.project.moneyTracker.modules.auth.domain.model.User;
-import com.project.moneyTracker.modules.auth.domain.repository.UserRepository;
-import com.project.moneyTracker.modules.auth.domain.security.PasswordHasher;
+import com.project.moneyTracker.modules.auth.application.port.output.UserPersistencePort;
+import com.project.moneyTracker.modules.auth.application.port.output.PasswordHasher;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -13,13 +13,13 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class RegisterUserService implements RegisterUserPort {
 
-    private final UserRepository userRepository; // Puerto de salida
+    private final UserPersistencePort userPersistencePort; // Puerto de salida
     private final PasswordHasher passwordHasher; // Puerto de salida (Security)
 
     @Override
     @Transactional
     public void register(RegisterUserDTO registerUserDTO) {
-        if (userRepository.existsByEmail(registerUserDTO.getEmail())) {
+        if (userPersistencePort.existsByEmail(registerUserDTO.getEmail())) {
             throw new RuntimeException("El email ya se encuentra registrado.");
         }
 
@@ -35,6 +35,6 @@ public class RegisterUserService implements RegisterUserPort {
         String hashedPassword = passwordHasher.encode(user.getPassword());
         user.encryptPassword(hashedPassword);
 
-        userRepository.save(user);
+        userPersistencePort.save(user);
     }
 }

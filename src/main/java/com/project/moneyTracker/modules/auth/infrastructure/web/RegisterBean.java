@@ -1,6 +1,6 @@
 package com.project.moneyTracker.modules.auth.infrastructure.web;
 
-import com.project.moneyTracker.modules.auth.application.port.in.RegisterUserDTO;
+import com.project.moneyTracker.modules.auth.application.port.in.dto.RegisterUserDTO;
 import com.project.moneyTracker.modules.auth.application.port.in.RegisterUserPort;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import java.io.Serializable;
 
 @Component("registerBean")
-//@ViewScoped
+@ViewScoped
 @RequiredArgsConstructor
 public class RegisterBean implements Serializable {
 

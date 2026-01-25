@@ -1,4 +1,4 @@
-package com.project.moneyTracker.modules.auth.application.port.in;
+package com.project.moneyTracker.modules.auth.application.port.in.dto;
 
 import lombok.Builder;
 import lombok.Value;

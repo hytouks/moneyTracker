@@ -1,7 +1,7 @@
 package com.project.moneyTracker.modules.auth.infrastructure.persistence.adapter;
 
 import com.project.moneyTracker.modules.auth.domain.model.User;
-import com.project.moneyTracker.modules.auth.domain.repository.UserRepository;
+import com.project.moneyTracker.modules.auth.application.port.output.UserPersistencePort;
 import com.project.moneyTracker.modules.auth.infrastructure.persistence.entity.UserEntity;
 import com.project.moneyTracker.modules.auth.infrastructure.persistence.repository.SpringDataUserRepository;
 import lombok.RequiredArgsConstructor;
@@ -10,8 +10,8 @@ import org.springframework.stereotype.Component;
 import java.util.Optional;
 
 @Component
-@RequiredArgsConstructor // Inyección por constructor (sustituye al @Autowired manual)
-public class UserPersistenceAdapter implements UserRepository {
+@RequiredArgsConstructor
+public class UserPersistenceAdapter implements UserPersistencePort {
 
     private final SpringDataUserRepository springDataRepository;
 
