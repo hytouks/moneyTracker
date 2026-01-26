@@ -1,10 +1,11 @@
 package com.project.moneyTracker.modules.auth.application.port.in.dto;
 
-import lombok.Builder;
-import lombok.Value;
+import lombok.*;
 
-@Value
+@Data
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class RegisterUserDTO {
     String fullName;
     String email;

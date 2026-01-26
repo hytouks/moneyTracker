@@ -1,7 +1,8 @@
 package com.project.moneyTracker.modules.auth.infrastructure.web;
 
 import com.project.moneyTracker.modules.auth.application.port.in.LoginUserPort;
-import com.project.moneyTracker.modules.auth.application.port.in.dto.LoginDTO;
+import com.project.moneyTracker.modules.auth.application.port.in.dto.LoginUserDTO;
+import com.project.moneyTracker.modules.auth.infrastructure.web.mapper.UserLoginMapper;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
@@ -20,16 +21,15 @@ import java.io.Serializable;
 public class LoginBean implements Serializable {
 
     private final LoginUserPort loginUserPort;
+    private final UserLoginMapper userLoginMapper;
+
     private String email;
     private String password;
 
     public void login() { // TODO cuando haya pagina a la que redireccionar cambiar esto a un String
-        LoginDTO loginDTO = LoginDTO.builder()
-                .email(this.email)
-                .password(this.password)
-                .build();
+        LoginUserDTO loginUserDTO = userLoginMapper.toDto(this);
 
-        boolean success = loginUserPort.login(loginDTO);
+        boolean success = loginUserPort.login(loginUserDTO);
 
         if (success) {
             //return "dashboard.xhtml?faces-redirect=true"; TODO crear pagina a la que va a redireccionar el login

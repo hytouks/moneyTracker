@@ -1,7 +1,7 @@
 package com.project.moneyTracker.modules.auth.application.service;
 
 import com.project.moneyTracker.modules.auth.application.port.in.LoginUserPort;
-import com.project.moneyTracker.modules.auth.application.port.in.dto.LoginDTO;
+import com.project.moneyTracker.modules.auth.application.port.in.dto.LoginUserDTO;
 import com.project.moneyTracker.modules.auth.application.port.output.UserPersistencePort;
 import com.project.moneyTracker.modules.auth.application.port.output.PasswordHasher;
 import lombok.RequiredArgsConstructor;
@@ -15,10 +15,10 @@ public class LoginUserService implements LoginUserPort {
     private final PasswordHasher passwordHasher;
 
     @Override
-    public boolean login(LoginDTO loginDTO) {
-        return userPersistencePort.findByEmail(loginDTO.getEmail())
+    public boolean login(LoginUserDTO loginUserDTO) {
+        return userPersistencePort.findByEmail(loginUserDTO.getEmail())
                 .map(user -> passwordHasher.matches(
-                        loginDTO.getPassword(),
+                        loginUserDTO.getPassword(),
                         user.getPassword()
                 ))
                 .orElse(false);
